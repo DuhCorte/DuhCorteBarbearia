@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DUH CORTE - Barbearia</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    :root {
+      --preto: #0a0a0a;
+      --cinza-escuro: #1a1a1a;
+      --cinza: #2a2a2a;
+      --cinza-claro: #a0a0a0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--preto);
+      color: #e0e0e0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: rgba(10, 10, 10, 0.98);
+      position: fixed;
+      width: 100%;
+      z-index: 1000;
+      border-bottom: 1px solid #333;
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      height: 70px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      color: #ccc;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover { color: white; }
+
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1585747860715-2ba5c5d4c4d0?w=1920') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero h1 { font-size: 4.5rem; margin-bottom: 1rem; color: white; }
+    .hero p { font-size: 1.4rem; color: var(--cinza-claro); margin-bottom: 2rem; }
+
+    .btn {
+      padding: 14px 40px;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.4s;
+    }
+
+    .btn:hover {
+      background: #555;
+      transform: scale(1.05);
+    }
+
+    section { padding: 100px 0; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    h2 { 
+      text-align: center; 
+      font-size: 3rem; 
+      margin-bottom: 3rem; 
+      color: white; 
+    }
+
+    .barbers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 3rem;
+    }
+
+    .barber-card {
+      background: var(--cinza-escuro);
+      border-radius: 15px;
+      overflow: hidden;
+      transition: 0.4s;
+    }
+
+    .barber-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .barber-header {
+      text-align: center;
+      padding: 1.5rem;
+      background: #111;
+    }
+
+    .barber-info { 
+      padding: 1.8rem; 
+      text-align: center; 
+    }
+
+    .personalizado {
+      background: #222;
+      padding: 12px 25px;
+      border-radius: 50px;
+      display: inline-block;
+      margin-top: 10px;
+      font-weight: 600;
+      color: #ddd;
+    }
+
+    .references {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+
+    .ref-photo {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+      height: 380px;
+    }
+
+    .ref-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+
+    .ref-photo:hover img {
+      transform: scale(1.06);
+    }
+
+    footer {
+      background: #0a0a0a;
+      padding: 3rem 0;
+      text-align: center;
+      border-top: 1px solid #333;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 3.2rem; }
+      .barbers { grid-template-columns: 1fr; }
+      .ref-photo { height: 320px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <img src="logo.jpg" alt="Duh Corte Logo" class="logo">
+      <div class="nav-links">
+        <a href="#barbers">Barbeiros</a>
+        <a href="#agendar">Agendar</a>
+        <a href="#">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" style="padding-top: 80px;">
+    <div class="hero-content">
+      <h1>DUH CORTE</h1>
+      <p>Barber Shop • Cortes afiados e estilo único</p>
+      <button class="btn" onclick="document.getElementById('agendar').scrollIntoView({behavior: 'smooth'})">
+        Agendar Horário
+      </button>
+    </div>
+  </section>
+
+  <!-- Barbeiros -->
+  <section id="barbers">
+    <div class="container">
+      <h2>Nossos Barbeiros</h2>
+      
+      <div class="barbers">
+
+        <!-- Bruno -->
+        <div class="barber-card">
+          <div class="barber-header">
+            <h3>Bruno</h3>
+            <p>Especialista em cortes modernos e designs</p>
+          </div>
+          <div class="barber-info">
+            <span class="personalizado">Estilo Personalizado</span>
+          </div>
+          
+          <h3 style="text-align:center; margin: 25px 0 15px; color:#ccc;">Referências - Bruno</h3>
+          <div class="references">
+            <div class="ref-photo">
+              <img src="foto1.jpg" alt="Referência 1">
+            </div>
+            <div class="ref-photo">
+              <img src="foto2.jpg" alt="Referência 2">
+            </div>
+            <div class="ref-photo">
+              <img src="foto3.jpg" alt="Referência 3">
+            </div>
+          </div>
+        </div>
+
+        <!-- Felipe -->
+        <div class="barber-card">
+          <div class="barber-header">
+            <h3>Felipe</h3>
+            <p>Especialista em cortes clássicos e acabamento perfeito</p>
+          </div>
+          <div class="barber-info">
+            <span class="personalizado">Estilo Personalizado</span>
+          </div>
+          
+          <h3 style="text-align:center; margin: 25px 0 15px; color:#ccc;">Referências - Felipe</h3>
+          <div class="references" style="opacity: 0.6;">
+            <p style="grid-column: 1 / -1; text-align: center; color: #666; padding: 100px 20px; font-size: 1.2rem;">
+              Em breve - Referências em atualização
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Agendamento -->
+  <section id="agendar" style="background: var(--cinza-escuro); text-align: center; padding: 100px 0;">
+    <div class="container" style="max-width: 600px;">
+      <h2>Agendar Horário</h2>
+      <p style="font-size: 1.3rem; margin-bottom: 2rem;">
+        Escolha seu barbeiro e agende seu horário
+      </p>
+      
+      <button class="btn" onclick="mostrarPersonalizado()" style="font-size: 1.3rem; padding: 18px 50px;">
+        Agendar Horário
+      </button>
+
+      <div id="mensagem-personalizado" style="display: none; margin-top: 2rem; padding: 2.5rem; background: #1a1a1a; border-radius: 15px; font-size: 1.3rem; color: #aaa;">
+        <strong>Agendamento Personalizado</strong><br><br>
+        Isso é um site de exemplo.<br>
+        Converse com o desenvolvedor.
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Duh Corte Barber Shop</p>
+    <p style="margin-top: 8px; color: #666;">@Barbearia_duh_corte</p>
+  </footer>
+
+  <script>
+    function mostrarPersonalizado() {
+      document.getElementById('mensagem-personalizado').style.display = 'block';
+      document.querySelector('#agendar .btn').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
